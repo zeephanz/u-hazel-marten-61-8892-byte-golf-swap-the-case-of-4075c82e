@@ -1,5 +1,5 @@
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-const path = "/input/" + readdirSync("/input")[0];
-const data = readFileSync(path);
-const result = data.map((byte) => byte ^ 32 / (26 > (byte | 32) % 97));
-writeFileSync(path.split("in").join("out"), result);
+import fs from "node:fs";
+const id = fs.readdirSync("/input")[0];
+const text = fs.readFileSync("/input/" + id, "utf8");
+const out = text.replace(/[A-Za-z]/g, char => String.fromCharCode(char.charCodeAt(0)^32));
+fs.writeFileSync("/output/" + id.slice(0,-3) + ".out", out);
