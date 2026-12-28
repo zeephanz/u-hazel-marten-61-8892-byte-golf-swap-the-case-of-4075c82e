@@ -1,2 +1,5 @@
-f = require('fs'),
-n = f.readdirSync('/input')[0], f.writeFileSync('/output/'+n.slice(0, -2) + 'out', f.readFileSync('/input/'+n).map(x => x^32*((x|32)>96&(x|32)<123)))
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+const path = "/input/" + readdirSync("/input")[0];
+const data = readFileSync(path);
+const result = data.map((byte) => byte ^ 32 / (26 > (byte | 32) % 97));
+writeFileSync(path.split("in").join("out"), result);
